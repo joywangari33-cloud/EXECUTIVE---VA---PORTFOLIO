@@ -1,1593 +1,292 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joy — Executive Virtual Assistant &amp; Operations Support</title>
-
-  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            alabaster: '#FAF8F5',
-            linen: '#F2EEE8',
-            forest: '#1B3B32',
-            forestDark: '#122822',
-            espresso: '#231F1E',
-            sand: '#D9D2C7',
-            gold: '#A68A56',
-            goldSoft: '#E8DEC9',
-            inkMuted: '#5C5552',
-          },
-          boxShadow: {
-            editorial: '0 20px 44px -18px rgba(27, 59, 50, 0.16), 0 6px 16px -6px rgba(35, 31, 30, 0.06)',
-            panel: '0 10px 26px -14px rgba(35, 31, 30, 0.08)',
-          },
-        },
-      },
-    };
-  </script>
-
+  <title>Joy — Executive Virtual Assistant & Operations Support</title>
   <style>
-    /* Editorial typography, alternating surface bands, and refined borders */
-    html,
+    :root {
+      --bg: #f7f4ef;
+      --surface: #ffffff;
+      --surface-alt: #efeae2;
+      --text: #1f1b18;
+      --muted: #5c534c;
+      --accent: #1f4d3a;
+      --accent-hover: #16392b;
+      --border: #dfd7cc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: #FAF8F5;
-      color: #231F1E;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
-
-    h1,
-    h2,
-    h3,
-    .font-editorial {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
     }
-
-    .service-row {
-      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    header.hero {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 36px;
     }
-
-    .service-row:hover {
-      border-color: rgba(166, 138, 86, 0.75);
-      transform: translateY(-1px);
+    .badge {
+      display: inline-block;
+      background: var(--surface-alt);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
-
-    /* Subtle editing outline only when Owner Mode is active */
-    body.owner-mode-active [data-owner-field="true"] {
-      outline: 2px dashed #A68A56;
-      outline-offset: 4px;
-      border-radius: 0.5rem;
-      background-color: #F2EEE8;
+    h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .photo-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+    h2 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    video {
+      width: 100%;
+      border-radius: 10px;
+      background: #111;
+      margin-bottom: 10px;
+      aspect-ratio: 16 / 9;
+    }
+    form {
+      display: grid;
+      gap: 14px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .status-note {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    @media (max-width: 760px) {
+      header.hero, .grid-2 { grid-template-columns: 1fr; }
+      h1 { font-size: 1.65rem; }
     }
   </style>
 </head>
-<body class="bg-alabaster text-espresso antialiased selection:bg-linen selection:text-forest">
+<body>
+  <div class="container">
+    <!-- HERO SECTION -->
+    <header class="hero">
+      <div>
+        <span class="badge">Executive Virtual Assistant &amp; Operations Support</span>
+        <h1>Calm, Structured Support for Busy Founders &amp; Growing Teams</h1>
+        <p class="lead">
+          I help founders, executives, and teams stay on top of inbox triage, calendar scheduling,
+          standard operating procedures (SOPs), task trackers, and CRM workflows so key priorities keep moving.
+        </p>
+        <a href="#inquiry" class="btn">Request Discovery Call</a>
+      </div>
+      <div class="photo-box">
+        <!-- Upload your picture as photo.jpg in the same folder -->
+        <img src="photo.jpg" alt="Portrait of Joy, Executive Virtual Assistant" />
+      </div>
+    </header>
 
-  <!-- Toast Notification -->
-  <div
-    id="status-toast"
-    role="status"
-    aria-live="polite"
-    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-forest text-alabaster border border-gold/50 px-4 py-3 rounded-xl shadow-editorial text-xs sm:text-sm font-medium max-w-sm"
-  >
-    <span class="w-5 h-5 rounded-full bg-gold/25 text-goldSoft flex items-center justify-center text-xs shrink-0">&#10003;</span>
-    <span id="status-toast-text">Saved</span>
+    <!-- SERVICES SECTION -->
+    <section id="services">
+      <h2>How I Support You</h2>
+      <p class="section-sub">Practical systems and day-to-day execution tailored to how you work.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Inbox &amp; Calendar Management</h3>
+          <p>Inbox triage, priority flagging, response drafts, meeting coordination, and calendar protection.</p>
+        </div>
+        <div class="card">
+          <h3>SOPs &amp; Task Trackers</h3>
+          <p>Clear step-by-step SOPs and structured trackers in Google Workspace, Asana, or Trello.</p>
+        </div>
+        <div class="card">
+          <h3>CRM &amp; Pipeline Organization</h3>
+          <p>Keeping lead details, follow-up stages, and client notes clean, current, and easy to review.</p>
+        </div>
+        <div class="card">
+          <h3>Visuals &amp; Operational Prep</h3>
+          <p>Clean Canva assets, meeting briefs, and organized documentation ready before you need them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKFLOW VIDEOS SECTION -->
+    <section id="workflows">
+      <h2>Workflow Walkthroughs</h2>
+      <p class="section-sub">Short demonstrations of how I organize inboxes, schedules, trackers, and workflows.</p>
+      <div class="grid-2">
+        <div class="card">
+          <video controls preload="metadata" src="video1.mp4"></video>
+          <h3>Workflow 1: Inbox Triage</h3>
+          <p>Sorting incoming messages, prioritizing urgent items, and keeping threads clear.</p>
+        </div>
+        <div class="card">
+          <video controls preload="metadata" src="video2.mp4"></video>
+          <h3>Workflow 2: Calendar Management</h3>
+          <p>Structuring focus blocks, scheduling calls cleanly, and preventing overlaps.</p>
+        </div>
+        <div class="card">
+          <video controls preload="metadata" src="video3.mp4"></video>
+          <h3>Workflow 3: Task &amp; Project Tracking</h3>
+          <p>Turning moving priorities into clear action items with visible status updates.</p>
+        </div>
+        <div class="card">
+          <video controls preload="metadata" src="video4.mp4"></video>
+          <h3>Workflow 4: CRM &amp; Systems Setup</h3>
+          <p>Organizing client records, SOPs, and repeatable support workflows.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCOVERY CALL & INQUIRY SECTION -->
+    <section id="inquiry">
+      <h2>Request a Discovery Call</h2>
+      <p class="section-sub">
+        Share what you need help with and your preferred times—submitting opens an email draft straight to my inbox.
+      </p>
+      <form id="discovery-form">
+        <div>
+          <label for="client-name">Your Name</label>
+          <input id="client-name" name="name" type="text" required placeholder="Your name" />
+        </div>
+        <div>
+          <label for="client-email">Your Email</label>
+          <input id="client-email" name="email" type="email" required placeholder="you@company.com" />
+        </div>
+        <div>
+          <label for="support-area">How Can I Support You?</label>
+          <select id="support-area" name="support">
+            <option value="Executive & Operations Support">Executive &amp; Operations Support</option>
+            <option value="Inbox & Calendar Management">Inbox &amp; Calendar Management</option>
+            <option value="SOPs & Task Trackers">SOPs &amp; Task Trackers</option>
+            <option value="CRM & Workflow Setup">CRM &amp; Workflow Setup</option>
+          </select>
+        </div>
+        <div>
+          <label for="client-notes">Details &amp; Preferred Call Times</label>
+          <textarea id="client-notes" name="notes" rows="4" required placeholder="Tell me briefly about your current bottlenecks and when you're free for a call..."></textarea>
+        </div>
+        <div>
+          <button type="submit" class="btn">Request Discovery Call</button>
+        </div>
+        <p id="form-status" class="status-note" aria-live="polite"></p>
+      </form>
+    </section>
   </div>
 
-  <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-30 bg-alabaster/95 backdrop-blur-md border-b border-sand">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="h-16 sm:h-20 flex items-center justify-between gap-4">
-        <!-- Brand Mark & Name -->
-        <a href="#top" class="flex items-center gap-3 group shrink-0">
-          <span class="w-10 h-10 rounded-full bg-forest text-alabaster border border-gold/50 flex items-center justify-center font-editorial text-2xl font-semibold group-hover:bg-forestDark transition-colors">
-            J
-          </span>
-          <span class="flex flex-col leading-none">
-            <span class="font-editorial text-2xl font-semibold text-espresso tracking-tight">Joy</span>
-            <span class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold mt-0.5">
-              Executive Operations
-            </span>
-          </span>
-        </a>
-
-        <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-inkMuted" aria-label="Primary Navigation">
-          <a href="#services" class="hover:text-forest transition-colors py-2">Services</a>
-          <a href="#how-i-work" class="hover:text-forest transition-colors py-2">How I Work</a>
-          <a href="#inquiry" class="hover:text-forest transition-colors py-2">Inquiry</a>
-        </nav>
-
-        <!-- Primary Action & Mobile Toggle -->
-        <div class="flex items-center gap-2.5 shrink-0">
-          <a
-            href="#inquiry"
-            class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-forest text-alabaster hover:bg-forestDark text-xs sm:text-sm font-semibold transition-colors border border-gold/40"
-          >
-            Book a Call
-          </a>
-
-          <button
-            id="mobile-menu-btn"
-            type="button"
-            aria-expanded="false"
-            aria-controls="mobile-menu-drawer"
-            class="md:hidden p-2.5 rounded-xl bg-linen border border-sand text-espresso hover:border-gold transition-colors"
-          >
-            <span class="sr-only">Toggle navigation</span>
-            <svg id="mobile-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-            <svg id="mobile-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu-drawer" class="md:hidden hidden border-t border-sand bg-alabaster">
-      <div class="px-4 py-4 space-y-1">
-        <a href="#services" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-linen">Services</a>
-        <a href="#how-i-work" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-linen">How I Work</a>
-        <a href="#inquiry" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-linen">Inquiry</a>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- 1. EDITORIAL SPLIT-SCREEN HERO & PROFILE HEADER -->
-    <section class="py-12 sm:py-16 lg:py-20 bg-alabaster">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-
-          <!-- Left Executive Editorial Column (7 cols) -->
-          <div class="lg:col-span-7 space-y-6 lg:border-r lg:border-sand lg:pr-10">
-            <div class="space-y-2">
-              <p class="text-xs uppercase tracking-[0.22em] font-semibold text-gold">
-                <span data-field="roleTitle" data-owner-field="false">Executive Virtual Assistant &amp; Operations Support</span>
-              </p>
-              <h1
-                data-field="headline"
-                data-owner-field="false"
-                class="font-editorial text-4xl sm:text-5xl lg:text-[3.85rem] font-semibold text-espresso leading-[1.05] tracking-tight"
-              >
-                Joy — Executive Virtual Assistant &amp; Operations Support
-              </h1>
-            </div>
-
-            <p
-              data-field="positioning"
-              data-owner-field="false"
-              class="text-base sm:text-lg text-inkMuted leading-relaxed"
-            >
-              I partner with founders, executives, and growing teams to bring structure to daily operations—managing priority inboxes and calendars, documenting clear SOPs, organizing Asana, Trello, and Google Workspace systems, and keeping lead pipelines and client workflows moving smoothly.
-            </p>
-
-            <p
-              data-field="bio"
-              data-owner-field="false"
-              class="text-sm sm:text-base text-espresso/85 leading-relaxed border-l-2 border-gold pl-4 py-0.5"
-            >
-              My focus is practical, reliable execution: clear communication, organized files and task boards, thoughtful meeting coordination, and dependable follow-through across daily priorities.
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
-              <a
-                href="#inquiry"
-                class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-forest text-alabaster text-sm sm:text-base font-semibold hover:bg-forestDark transition-colors border border-gold/40 shadow-panel"
-              >
-                Book a Discovery Call
-              </a>
-              <a
-                href="#services"
-                class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-linen text-espresso border border-sand text-sm sm:text-base font-medium hover:border-gold transition-colors"
-              >
-                View Services Menu
-              </a>
-            </div>
-
-            <!-- Quiet Editorial Metadata Row -->
-            <div class="pt-4 border-t border-sand grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-              <div>
-                <p class="uppercase tracking-[0.16em] text-gold font-semibold">Executive &amp; Ops</p>
-                <p class="text-espresso font-medium mt-1">Inbox, Calendar, SOPs &amp; Travel</p>
-              </div>
-              <div>
-                <p class="uppercase tracking-[0.16em] text-gold font-semibold">Systems &amp; CRM</p>
-                <p class="text-espresso font-medium mt-1">Asana, Trello, Sheets &amp; Drive</p>
-              </div>
-              <div>
-                <p class="uppercase tracking-[0.16em] text-gold font-semibold">Client &amp; Content</p>
-                <p class="text-espresso font-medium mt-1">Onboarding, Admin &amp; Canva</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Portrait Column (5 cols) -->
-          <div class="lg:col-span-5">
-            <div class="bg-linen border border-sand rounded-2xl p-4 sm:p-5 shadow-editorial">
-              <div class="relative rounded-xl overflow-hidden bg-forest/5 border border-sand aspect-[4/4.6] w-full flex items-center justify-center">
-                <!-- Joy's Portrait Image -->
-                <img
-                  id="joy-portrait-photo"
-                  src="portrait.jpeg"
-                  alt="Joy, Executive Virtual Assistant & Operations Support"
-                  class="w-full h-full object-cover object-top"
-                />
-
-                <!-- Clean Neutral Monogram / Photo-Status Fallback (Shown only if image fails to load) -->
-                <div
-                  id="joy-portrait-fallback"
-                  class="hidden w-full h-full flex-col items-center justify-center p-6 text-center bg-linen"
-                >
-                  <div class="w-20 h-20 rounded-full bg-forest text-alabaster border border-gold flex items-center justify-center font-editorial text-4xl font-semibold mb-3">
-                    J
-                  </div>
-                  <p class="font-editorial text-2xl font-semibold text-espresso">Joy</p>
-                  <p class="text-xs text-inkMuted mt-1 max-w-xs">
-                    Portrait image file not detected in this view.
-                  </p>
-                </div>
-              </div>
-
-              <div class="mt-4 pt-3.5 border-t border-sand flex items-center justify-between gap-2 text-xs">
-                <div>
-                  <p class="font-semibold text-espresso">Joy</p>
-                  <p class="text-inkMuted">Executive Virtual Assistant</p>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-alabaster border border-sand text-[11px] font-semibold text-forest">
-                  Operations Support
-                </span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. INTERACTIVE SERVICES MENU (THREE PILLARS) -->
-    <section id="services" class="py-16 sm:py-24 bg-linen border-y border-sand">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div class="max-w-2xl space-y-2">
-            <p class="text-xs uppercase tracking-[0.2em] font-semibold text-gold">Services Menu</p>
-            <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-espresso leading-tight">
-              Structured support across three core pillars
-            </h2>
-            <p class="text-sm sm:text-base text-inkMuted">
-              Filter by support area and expand any service to view detailed deliverables.
-            </p>
-          </div>
-
-          <!-- Category Filter Tabs -->
-          <div role="tablist" aria-label="Service Categories" class="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              role="tab"
-              aria-selected="true"
-              data-service-filter="all"
-              class="service-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-forest text-alabaster border border-forest transition-colors"
-            >
-              All Services
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-service-filter="executive"
-              class="service-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-alabaster text-espresso border border-sand hover:border-gold transition-colors"
-            >
-              Executive &amp; Operations
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-service-filter="systems"
-              class="service-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-alabaster text-espresso border border-sand hover:border-gold transition-colors"
-            >
-              Systems, CRM &amp; Workflows
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-service-filter="admin"
-              class="service-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-alabaster text-espresso border border-sand hover:border-gold transition-colors"
-            >
-              Admin, Client &amp; Content
-            </button>
-          </div>
-        </div>
-
-        <!-- Services List / Editorial Cards -->
-        <div id="services-menu-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-      </div>
-    </section>
-
-    <!-- 3. PRACTICAL HOW-I-WORK / WORKFLOW WALKTHROUGH -->
-    <section id="how-i-work" class="py-16 sm:py-24 bg-alabaster">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="max-w-2xl space-y-2">
-          <p class="text-xs uppercase tracking-[0.2em] font-semibold text-gold">How I Work</p>
-          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-espresso leading-tight">
-            Practical workflows built for daily consistency
-          </h2>
-          <p class="text-sm sm:text-base text-inkMuted">
-            Switch between core operational areas to see how routines are organized in practice.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Left Workflow Selector Tabs (4 cols) -->
-          <div class="lg:col-span-4 space-y-2.5" role="tablist" aria-label="Workflow Walkthrough Areas">
-            <button
-              type="button"
-              role="tab"
-              aria-selected="true"
-              data-workflow-tab="inbox"
-              class="workflow-tab-btn w-full text-left p-4 rounded-2xl bg-forest text-alabaster border border-forest transition-colors shadow-panel"
-            >
-              <p class="text-[11px] uppercase tracking-[0.16em] text-goldSoft font-semibold">01 / Daily Rhythm</p>
-              <p class="font-editorial text-2xl font-semibold mt-0.5">Inbox Triage</p>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-workflow-tab="sops"
-              class="workflow-tab-btn w-full text-left p-4 rounded-2xl bg-linen text-espresso border border-sand hover:border-gold transition-colors"
-            >
-              <p class="text-[11px] uppercase tracking-[0.16em] text-gold font-semibold">02 / Documentation &amp; Boards</p>
-              <p class="font-editorial text-2xl font-semibold mt-0.5">SOPs &amp; Task Boards</p>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-workflow-tab="pipeline"
-              class="workflow-tab-btn w-full text-left p-4 rounded-2xl bg-linen text-espresso border border-sand hover:border-gold transition-colors"
-            >
-              <p class="text-[11px] uppercase tracking-[0.16em] text-gold font-semibold">03 / Follow-Up Visibility</p>
-              <p class="font-editorial text-2xl font-semibold mt-0.5">Lead Pipeline Tracking</p>
-            </button>
-          </div>
-
-          <!-- Right Workflow Detail Panel (8 cols) -->
-          <div id="workflow-detail-panel" class="lg:col-span-8 bg-linen border border-sand rounded-2xl p-6 sm:p-8 shadow-editorial"></div>
-        </div>
-      </div>
-    </section>
-<!-- WORKFLOW RECORDINGS -->
-    <section id="recordings" class="py-16 sm:py-24 bg-alabaster border-t border-sand">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div class="max-w-2xl space-y-2">
-          <p class="text-xs uppercase tracking-[0.2em] font-semibold text-gold">Workflow Recordings</p>
-          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso leading-tight">
-            Short walkthroughs of how I organize daily work
-          </h2>
-          <p class="text-sm sm:text-base text-inkMuted">
-            Watch quick screen recordings covering inbox triage, calendar scheduling, docs, trackers, and Canva.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-            
-
-          <div class="bg-linen border border-sand rounded-2xl p-4 space-y-3 shadow-panel">
-            <h3 class="font-editorial text-2xl font-semibold text-espresso">Calendar Management</h3>
-            <video controls playsinline preload="metadata" class="w-full rounded-xl bg-espresso/5 border border-sand">
-              <source src="calendar-management.mp4" type="video/mp4" />
-            </video>
-          </div>
-
-          <div class="bg-linen border border-sand rounded-2xl p-4 space-y-3 shadow-panel">
-            <h3 class="font-editorial text-2xl font-semibold text-espresso">Google Docs Workflow</h3>
-            <video controls playsinline preload="metadata" class="w-full rounded-xl bg-espresso/5 border border-sand">
-              <source src="docs-workflow.mp4" type="video/mp4" />
-            </video>
-          </div>
-
-          <div class="bg-linen border border-sand rounded-2xl p-4 space-y-3 shadow-panel">
-            <h3 class="font-editorial text-2xl font-semibold text-espresso">Sheets Tracker</h3>
-            <video controls playsinline preload="metadata" class="w-full rounded-xl bg-espresso/5 border border-sand">
-              <source src="sheets-tracker.mp4" type="video/mp4" />
-            </video>
-          </div>
-
-          <div class="bg-linen border border-sand rounded-2xl p-4 space-y-3 shadow-panel">
-            <h3 class="font-editorial text-2xl font-semibold text-espresso">Canva Workflow</h3>
-            <video controls playsinline preload="metadata" class="w-full rounded-xl bg-espresso/5 border border-sand">
-              <source src="canva-workflow.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
-      </div>
-    </section>
-    
-    <!-- 4. DISCOVERY CALL / INQUIRY SECTION -->
-    <section id="inquiry" class="py-16 sm:py-24 bg-linen border-t border-sand">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-
-          <!-- Left Editorial Context (5 cols) -->
-          <div class="lg:col-span-5 space-y-5">
-            <p class="text-xs uppercase tracking-[0.2em] font-semibold text-gold">Discovery Call &amp; Inquiry</p>
-            <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-espresso leading-tight">
-              Start a conversation about your operations
-            </h2>
-            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
-              Share a brief note on what needs structure right now—whether inbox and calendar coordination, SOP documentation, Asana or Trello task boards, lead pipeline tracking, or admin, client, and Canva content support.
-            </p>
-            <div class="bg-alabaster border border-sand rounded-2xl p-5 space-y-2.5 text-xs sm:text-sm text-espresso">
-              <p class="font-semibold text-forest">What to include in your note:</p>
-              <p class="text-inkMuted">&bull; Your current priorities or operational bottlenecks</p>
-              <p class="text-inkMuted">&bull; Tools your team already uses (such as Google Workspace, Asana, Trello, or Canva)</p>
-              <p class="text-inkMuted">&bull; Preferred timing for an introductory call</p>
-            </div>
-          </div>
-
-          <!-- Right Inquiry Form (7 cols) -->
-          <div class="lg:col-span-7 bg-alabaster border border-sand rounded-2xl p-6 sm:p-8 shadow-editorial">
-            <form id="discovery-form" class="space-y-4" novalidate>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="inq-name" class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">
-                    Your Name
-                  </label>
-                  <input
-                    id="inq-name"
-                    name="name"
-                    type="text"
-                    required
-                    placeholder="Jordan Taylor"
-                    class="w-full px-4 py-3 rounded-xl bg-linen border border-sand text-sm text-espresso placeholder:text-inkMuted/60 focus:outline-none focus:border-forest"
-                  />
-                </div>
-                <div>
-                  <label for="inq-email" class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">
-                    Email Address
-                  </label>
-                  <input
-                    id="inq-email"
-                    name="email"
-                    type="email"
-                    required
-                    placeholder="jordan@company.com"
-                    class="w-full px-4 py-3 rounded-xl bg-linen border border-sand text-sm text-espresso placeholder:text-inkMuted/60 focus:outline-none focus:border-forest"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label for="inq-pillar" class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">
-                  Primary Support Pillar
-                </label>
-                <select
-                  id="inq-pillar"
-                  name="pillar"
-                  class="w-full px-4 py-3 rounded-xl bg-linen border border-sand text-sm text-espresso focus:outline-none focus:border-forest"
-                >
-                  <option value="Executive & Operations Support">Executive &amp; Operations Support</option>
-                  <option value="Systems, CRM & Workflow Support">Systems, CRM &amp; Workflow Support</option>
-                  <option value="Admin, Client & Content Support">Admin, Client &amp; Content Support</option>
-                  <option value="Combined Multi-Pillar Support">Combined Multi-Pillar Support</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="inq-message" class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1.5">
-                  How Can I Support You?
-                </label>
-                <textarea
-                  id="inq-message"
-                  name="message"
-                  rows="4"
-                  required
-                  placeholder="Tell me briefly about your schedule, systems, or ongoing support needs..."
-                  class="w-full px-4 py-3 rounded-xl bg-linen border border-sand text-sm text-espresso placeholder:text-inkMuted/60 focus:outline-none focus:border-forest"
-                ></textarea>
-              </div>
-
-              <p id="inq-error" class="hidden text-xs font-semibold text-red-700"></p>
-
-              <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <button
-                  type="submit"
-                  class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-forest text-alabaster text-sm font-semibold hover:bg-forestDark transition-colors border border-gold/40 shadow-panel"
-                >
-                  Request Discovery Call
-                </button>
-                <span class="text-xs text-inkMuted">Confirmation summary appears immediately below.</span>
-              </div>
-            </form>
-
-            <!-- Confirmation State -->
-            <div
-              id="inq-confirmation"
-              class="hidden mt-5 p-4 sm:p-5 rounded-xl bg-linen border border-forest/35 space-y-2"
-            >
-              <div class="flex items-center justify-between gap-2">
-                <p class="text-sm font-bold text-forest">Inquiry Summary Recorded</p>
-                <button
-                  id="inq-reset-btn"
-                  type="button"
-                  class="text-xs font-semibold text-forest underline hover:text-forestDark"
-                >
-                  Start Another
-                </button>
-              </div>
-              <p id="inq-confirmation-body" class="text-xs sm:text-sm text-espresso leading-relaxed"></p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Minimalist Footer -->
-  <footer class="bg-alabaster border-t border-sand py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-inkMuted">
-      <p id="footer-owner-trigger" class="select-none cursor-default">
-        &copy; Joy &mdash; Executive Virtual Assistant &amp; Operations Support
-      </p>
-      <div class="flex items-center gap-6">
-        <a href="#services" class="hover:text-forest transition-colors">Services</a>
-        <a href="#how-i-work" class="hover:text-forest transition-colors">How I Work</a>
-        <a href="#inquiry" class="hover:text-forest transition-colors">Inquiry</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- 5. HIDDEN OWNER MODE DRAWER (Hidden from public visitors by default) -->
-  <div
-    id="owner-mode-backdrop"
-    class="fixed inset-0 z-40 hidden bg-espresso/45 backdrop-blur-[1px]"
-    aria-hidden="true"
-  ></div>
-
-  <aside
-    id="owner-mode-drawer"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="owner-drawer-title"
-    class="fixed top-0 right-0 z-50 hidden h-full w-full max-w-xl bg-alabaster border-l border-sand shadow-editorial overflow-y-auto"
-  >
-    <div class="p-6 space-y-6">
-      <!-- Drawer Header -->
-      <div class="flex items-start justify-between gap-4 border-b border-sand pb-4">
-        <div>
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest text-alabaster text-[10px] uppercase tracking-wider font-semibold">
-            Private Owner Mode
-          </span>
-          <h2 id="owner-drawer-title" class="font-editorial text-3xl font-semibold text-espresso mt-1">
-            Portfolio Editor
-          </h2>
-          <p class="text-xs text-inkMuted mt-0.5">
-            Toggle anytime with Ctrl+Shift+E or Cmd+Shift+E. Changes save to localStorage.
-          </p>
-        </div>
-        <button
-          id="owner-close-btn"
-          type="button"
-          class="px-3 py-1.5 rounded-xl bg-linen border border-sand text-xs font-semibold text-espresso hover:border-gold"
-        >
-          Close
-        </button>
-      </div>
-
-      <!-- A. Portrait Photo Upload -->
-      <div class="bg-linen border border-sand rounded-2xl p-4 space-y-3">
-        <h3 class="font-editorial text-2xl font-semibold text-espresso">Portrait Photo</h3>
-        <p class="text-xs text-inkMuted">
-          Select Joy&rsquo;s portrait image file directly to store it persistently in localStorage across browser sessions.
-        </p>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <label
-            for="owner-photo-input"
-            class="cursor-pointer inline-flex items-center px-4 py-2 rounded-xl bg-forest text-alabaster text-xs font-semibold hover:bg-forestDark transition-colors"
-          >
-            Choose Photo File
-          </label>
-          <input id="owner-photo-input" type="file" accept="image/*" class="hidden" />
-          <button
-            id="owner-restore-default-photo-btn"
-            type="button"
-            class="px-3.5 py-2 rounded-xl bg-alabaster border border-sand text-xs font-semibold text-espresso hover:border-gold"
-          >
-            Use Default Image Path
-          </button>
-        </div>
-      </div>
-
-      <!-- B. Headline, Bio & Service Items Editor -->
-      <div class="bg-linen border border-sand rounded-2xl p-4 space-y-3.5">
-        <h3 class="font-editorial text-2xl font-semibold text-espresso">Headline, Bio &amp; Service Items</h3>
-        <div>
-          <label for="owner-edit-headline" class="block text-[11px] font-semibold uppercase tracking-wider text-espresso mb-1">
-            Headline
-          </label>
-          <input
-            id="owner-edit-headline"
-            type="text"
-            class="w-full px-3.5 py-2 rounded-xl bg-alabaster border border-sand text-xs sm:text-sm text-espresso"
-          />
-        </div>
-        <div>
-          <label for="owner-edit-positioning" class="block text-[11px] font-semibold uppercase tracking-wider text-espresso mb-1">
-            Positioning Statement
-          </label>
-          <textarea
-            id="owner-edit-positioning"
-            rows="2"
-            class="w-full px-3.5 py-2 rounded-xl bg-alabaster border border-sand text-xs sm:text-sm text-espresso"
-          ></textarea>
-        </div>
-        <div>
-          <label for="owner-edit-bio" class="block text-[11px] font-semibold uppercase tracking-wider text-espresso mb-1">
-            Executive Bio
-          </label>
-          <textarea
-            id="owner-edit-bio"
-            rows="2"
-            class="w-full px-3.5 py-2 rounded-xl bg-alabaster border border-sand text-xs sm:text-sm text-espresso"
-          ></textarea>
-        </div>
-
-        <div class="pt-1 border-t border-sand space-y-2.5">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-espresso">Service Items</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <select
-              id="owner-svc-pillar"
-              class="px-3 py-2 rounded-xl bg-alabaster border border-sand text-xs text-espresso"
-            >
-              <option value="executive">Executive &amp; Operations</option>
-              <option value="systems">Systems, CRM &amp; Workflows</option>
-              <option value="admin">Admin, Client &amp; Content</option>
-            </select>
-            <input
-              id="owner-svc-title"
-              type="text"
-              placeholder="Service area title..."
-              class="px-3 py-2 rounded-xl bg-alabaster border border-sand text-xs text-espresso"
-            />
-          </div>
-          <textarea
-            id="owner-svc-bullets"
-            rows="2"
-            placeholder="One deliverable per line..."
-            class="w-full px-3 py-2 rounded-xl bg-alabaster border border-sand text-xs text-espresso"
-          ></textarea>
-          <button
-            id="owner-add-service-btn"
-            type="button"
-            class="px-4 py-2 rounded-xl bg-forest text-alabaster text-xs font-semibold hover:bg-forestDark"
-          >
-            Add Service Area
-          </button>
-        </div>
-
-        <div class="pt-2">
-          <button
-            id="owner-save-copy-btn"
-            type="button"
-            class="w-full px-4 py-2.5 rounded-xl bg-forest text-alabaster text-xs sm:text-sm font-semibold hover:bg-forestDark transition-colors"
-          >
-            Save Copy Changes
-          </button>
-        </div>
-      </div>
-
-      <!-- C. Project Walkthroughs & Video Links (Private / Owner State) -->
-      <div class="bg-linen border border-sand rounded-2xl p-4 space-y-3.5">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h3 class="font-editorial text-2xl font-semibold text-espresso">Projects &amp; Video Samples</h3>
-            <p class="text-xs text-inkMuted">
-              Add project notes and video walkthrough links for next week&rsquo;s recordings; kept hidden publicly unless toggled on.
-            </p>
-          </div>
-          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-espresso cursor-pointer">
-            <input id="owner-show-public-walkthroughs" type="checkbox" class="rounded border-sand text-forest" />
-            <span>Show Publicly</span>
-          </label>
-        </div>
-
-        <form id="owner-walkthrough-form" class="space-y-2.5">
-          <input
-            id="owner-wt-title"
-            type="text"
-            required
-            placeholder="Project or video walkthrough title..."
-            class="w-full px-3.5 py-2 rounded-xl bg-alabaster border border-sand text-xs text-espresso"
-          />
-          <input
-            id="owner-wt-url"
-            type="text"
-            placeholder="Video walkthrough URL (https://...) or project summary..."
-            class="w-full px-3.5 py-2 rounded-xl bg-alabaster border border-sand text-xs text-espresso"
-          />
-          <button
-            type="submit"
-            class="px-4 py-2 rounded-xl bg-forest text-alabaster text-xs font-semibold hover:bg-forestDark"
-          >
-            Save Project / Video Sample
-          </button>
-        </form>
-
-        <div id="owner-walkthrough-list" class="space-y-2 pt-1"></div>
-      </div>
-
-      <!-- Optional Public Walkthrough Strip (Hidden unless owner checks "Show Publicly") -->
-      <div id="owner-public-walkthrough-preview" class="hidden bg-alabaster border border-sand rounded-2xl p-4 space-y-2">
-        <p class="text-xs font-semibold uppercase tracking-wider text-gold">Public Walkthrough Preview</p>
-        <div id="owner-public-walkthrough-cards" class="space-y-2 text-xs"></div>
-      </div>
-
-      <!-- D. JSON Export / Import & Reset -->
-      <div class="bg-linen border border-sand rounded-2xl p-4 space-y-3">
-        <h3 class="font-editorial text-2xl font-semibold text-espresso">Backup &amp; Reset</h3>
-        <div class="flex flex-wrap items-center gap-2">
-          <button
-            id="owner-export-btn"
-            type="button"
-            class="px-3.5 py-2 rounded-xl bg-alabaster border border-sand text-xs font-semibold text-espresso hover:border-gold"
-          >
-            Export JSON
-          </button>
-          <label
-            for="owner-import-file"
-            class="cursor-pointer px-3.5 py-2 rounded-xl bg-alabaster border border-sand text-xs font-semibold text-espresso hover:border-gold"
-          >
-            Import JSON
-          </label>
-          <input id="owner-import-file" type="file" accept="application/json,.json" class="hidden" />
-          <button
-            id="owner-reset-btn"
-            type="button"
-            class="px-3.5 py-2 rounded-xl bg-alabaster border border-red-300 text-xs font-semibold text-red-700 hover:bg-red-50"
-          >
-            Reset Defaults
-          </button>
-        </div>
-      </div>
-    </div>
-  </aside>
-
   <script>
-    (function () {
-      'use strict';
+    const RECIPIENT_EMAIL = "gakuhiva@gmail.com";
+    const form = document.getElementById("discovery-form");
+    const statusEl = document.getElementById("form-status");
 
-      const STORAGE_KEY = 'joy_executive_va_portfolio_v2';
-      const DEFAULT_PHOTO_SRC = 'portrait.jpeg';
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("client-name").value.trim();
+      const email = document.getElementById("client-email").value.trim();
+      const support = document.getElementById("support-area").value.trim();
+      const notes = document.getElementById("client-notes").value.trim();
 
-      const DEFAULT_SERVICES = [
-        {
-          id: 'inbox-management',
-          pillar: 'executive',
-          pillarLabel: 'Executive & Operations Support',
-          title: 'Inbox Management',
-          summary: 'Structured daily triage, priority sorting, draft replies, and organized folders.',
-          bullets: [
-            'Daily inbox sweeps and priority triage so key messages stay clear',
-            'Drafted replies and reusable response templates for consistent communication',
-            'Regular inbox cleanup, labeling, and folder structure',
-          ],
-        },
-        {
-          id: 'calendar-management',
-          pillar: 'executive',
-          pillarLabel: 'Executive & Operations Support',
-          title: 'Calendar Management',
-          summary: 'Thoughtful time-blocking, scheduling coordination, and weekly schedule reviews.',
-          bullets: [
-            'Structured daily and weekly time blocks aligned with priorities and time zones',
-            'Meeting scheduling, invite coordination, and recurring commitment tracking',
-            'Weekly calendar reviews to protect focus blocks and prevent conflicts',
-          ],
-        },
-        {
-          id: 'travel-meeting-coord',
-          pillar: 'executive',
-          pillarLabel: 'Executive & Operations Support',
-          title: 'Travel & Meeting Coordination',
-          summary: 'End-to-end trip itineraries, bookings, agendas, meeting notes, and follow-ups.',
-          bullets: [
-            'Flight, accommodation, and venue research and booking coordination',
-            'Clear day-by-day itineraries and timely adjustments when plans shift',
-            'Meeting agendas, structured notes, and clear action-item follow-ups',
-          ],
-        },
-        {
-          id: 'business-ops-sops',
-          pillar: 'executive',
-          pillarLabel: 'Executive & Operations Support',
-          title: 'Business Operations & SOPs',
-          summary: 'Milestone tracking, documented Standard Operating Procedures, and vendor coordination.',
-          bullets: [
-            'Goal, deadline, and project milestone tracking across active work',
-            'Clear Standard Operating Procedures (SOPs) and repeatable process guides',
-            'Vendor coordination, targeted research, and concise progress updates',
-          ],
-        },
-        {
-          id: 'executive-assistance',
-          pillar: 'executive',
-          pillarLabel: 'Executive & Operations Support',
-          title: 'Executive Assistance',
-          summary: 'High-priority scheduling, confidential correspondence, and leadership event support.',
-          bullets: [
-            'High-priority scheduling and calendar protection for executives',
-            'Executive correspondence and discreet document organization',
-            'Coordination for leadership calls, team check-ins, and events',
-          ],
-        },
-        {
-          id: 'project-task-mgmt',
-          pillar: 'systems',
-          pillarLabel: 'Systems, CRM & Workflow Support',
-          title: 'Project & Task Management',
-          summary: 'Organized task boards and trackers built in Asana, Trello, and Google Sheets.',
-          bullets: [
-            'Clean task boards and progress trackers in Asana, Trello, and Google Sheets',
-            'Clear task owners, due dates, reminders, and milestone visibility',
-            'Written SOPs and walkthrough guides so teams follow workflows easily',
-          ],
-        },
-        {
-          id: 'crm-lead-pipeline',
-          pillar: 'systems',
-          pillarLabel: 'Systems, CRM & Workflow Support',
-          title: 'CRM & Lead Pipeline Tracking',
-          summary: 'Pipeline stage tracking, follow-up dates, and clear weekly opportunity summaries.',
-          bullets: [
-            'Pipeline tracking setup and maintenance in Google Sheets or existing CRMs',
-            'Tracking leads across stages, follow-up dates, and call outcomes',
-            'Concise weekly summaries highlighting next steps and active opportunities',
-          ],
-        },
-        {
-          id: 'file-doc-org',
-          pillar: 'systems',
-          pillarLabel: 'Systems, CRM & Workflow Support',
-          title: 'File & Document Organization',
-          summary: 'Logical folder structures, naming conventions, and shared templates in Drive & Dropbox.',
-          bullets: [
-            'Structured folder hierarchies and naming conventions in Google Drive and Dropbox',
-            'Easy-to-find templates, trackers, and shared operational documents',
-            'Consistent archiving and clean version control across working files',
-          ],
-        },
-        {
-          id: 'practical-ai-tools',
-          pillar: 'systems',
-          pillarLabel: 'Systems, CRM & Workflow Support',
-          title: 'Practical AI & Tool Support',
-          summary: 'Everyday AI support for summaries, meeting prep, and clean workspace habits.',
-          bullets: [
-            'Practical AI assistance for drafting summaries, organizing notes, and prep',
-            'Streamlined daily habits across existing workspace and tracking tools',
-          ],
-        },
-        {
-          id: 'admin-record-keeping',
-          pillar: 'admin',
-          pillarLabel: 'Admin, Client & Content Support',
-          title: 'Admin & Record Keeping',
-          summary: 'Organized records, spreadsheet tracking, and invoice or expense reminders.',
-          bullets: [
-            'Document organization, research, and clean spreadsheet record keeping',
-            'Invoice, payment, expense, and budget tracking reminders',
-          ],
-        },
-        {
-          id: 'client-sales-support',
-          pillar: 'admin',
-          pillarLabel: 'Admin, Client & Content Support',
-          title: 'Client & Sales Support',
-          summary: 'Follow-up reminders, call scheduling, onboarding checklists, and client care.',
-          bullets: [
-            'Lead follow-up reminders and discovery call scheduling coordination',
-            'Client onboarding checklists and organized client handoffs',
-            'Responsive client communication and routine check-in support',
-          ],
-        },
-        {
-          id: 'content-light-media',
-          pillar: 'admin',
-          pillarLabel: 'Admin, Client & Content Support',
-          title: 'Content & Light Media Support',
-          summary: 'Clean visual assets in Canva, basic media cleanup, and post scheduling support.',
-          bullets: [
-            'Clean visual graphics and branded templates created in Canva',
-            'Basic audio/video cleanup and content scheduling support',
-            'Organized content calendars and working drafts',
-          ],
-        },
-        {
-          id: 'personal-lifestyle-admin',
-          pillar: 'admin',
-          pillarLabel: 'Admin, Client & Content Support',
-          title: 'Personal & Lifestyle Admin',
-          summary: 'Appointments, personal calendar reminders, travel lists, and everyday errands.',
-          bullets: [
-            'Personal appointments, reminders, and calendar organization',
-            'Travel checklists, gift research, and everyday errand coordination',
-          ],
-        },
-      ];
+      const subject = encodeURIComponent(Discovery Call Request from ${name});
+      const body = encodeURIComponent(
+        Name: ${name}\nEmail: ${email}\nSupport Needed: ${support}\n\nDetails:\n${notes}
+      );
 
-      const WORKFLOWS = {
-        inbox: {
-          tag: '01 / Daily Rhythm',
-          title: 'Inbox Triage',
-          subtitle: 'Turning high-volume messages into clear daily actions and clean folders.',
-          steps: [
-            {
-              heading: 'Priority & Action Sorting',
-              detail: 'Messages are grouped into urgent responses, items awaiting replies, reference notes, and low-priority noise so nothing important gets lost.',
-            },
-            {
-              heading: 'Drafts & Response Templates',
-              detail: 'Routine inquiries and scheduling replies are drafted or templated for fast review and consistent tone.',
-            },
-            {
-              heading: 'Labels & Folder Hygiene',
-              detail: 'Handled threads are labeled and archived into clear folders so past correspondence can be located quickly.',
-            },
-          ],
-        },
-        sops: {
-          tag: '02 / Documentation & Boards',
-          title: 'SOPs & Task Boards',
-          subtitle: 'Keeping repeatable processes written down and active tasks visible in Asana, Trello, or Sheets.',
-          steps: [
-            {
-              heading: 'Step-by-Step SOP Documentation',
-              detail: 'Recurring workflows are documented with clear steps, owners, and checklists so processes do not rely on memory.',
-            },
-            {
-              heading: 'Structured Task Boards',
-              detail: 'Tasks are organized by stage, owner, and due date in Asana, Trello, or Google Sheets with clear priorities.',
-            },
-            {
-              heading: 'Routine Progress Checkpoints',
-              detail: 'Overdue items, blockers, and upcoming milestones are surfaced cleanly for focused decision-making.',
-            },
-          ],
-        },
-        pipeline: {
-          tag: '03 / Follow-Up Visibility',
-          title: 'Lead Pipeline Tracking',
-          subtitle: 'Tracking prospects, follow-up dates, and next steps without scattered notes.',
-          steps: [
-            {
-              heading: 'Stage & Contact Organization',
-              detail: 'Leads and inquiries are tracked consistently across clear pipeline stages with key context and dates.',
-            },
-            {
-              heading: 'Timely Follow-Up Reminders',
-              detail: 'Scheduled follow-ups and call coordination keep conversations moving without missed touchpoints.',
-            },
-            {
-              heading: 'Clear Status Snapshots',
-              detail: 'Concise summaries highlight active leads, recent outcomes, and immediate next actions.',
-            },
-          ],
-        },
-      };
-
-      const DEFAULT_STATE = {
-        roleTitle: 'Executive Virtual Assistant & Operations Support',
-        headline: 'Joy — Executive Virtual Assistant & Operations Support',
-        positioning:
-          'I partner with founders, executives, and growing teams to bring structure to daily operations—managing priority inboxes and calendars, documenting clear SOPs, organizing Asana, Trello, and Google Workspace systems, and keeping lead pipelines and client workflows moving smoothly.',
-        bio:
-          'My focus is practical, reliable execution: clear communication, organized files and task boards, thoughtful meeting coordination, and dependable follow-through across daily priorities.',
-        portraitSrc: DEFAULT_PHOTO_SRC,
-        services: DEFAULT_SERVICES,
-        walkthroughs: [],
-        showWalkthroughsPublicly: false,
-      };
-
-      function clone(obj) {
-        return JSON.parse(JSON.stringify(obj));
-      }
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return clone(DEFAULT_STATE);
-          const parsed = JSON.parse(raw);
-          return {
-            roleTitle: parsed.roleTitle || DEFAULT_STATE.roleTitle,
-            headline: parsed.headline || DEFAULT_STATE.headline,
-            positioning: parsed.positioning || DEFAULT_STATE.positioning,
-            bio: parsed.bio || DEFAULT_STATE.bio,
-            portraitSrc:
-              typeof parsed.portraitSrc === 'string' && parsed.portraitSrc.trim()
-                ? parsed.portraitSrc.trim()
-                : DEFAULT_PHOTO_SRC,
-            services:
-              Array.isArray(parsed.services) && parsed.services.length
-                ? parsed.services
-                : clone(DEFAULT_SERVICES),
-            walkthroughs: Array.isArray(parsed.walkthroughs) ? parsed.walkthroughs : [],
-            showWalkthroughsPublicly: Boolean(parsed.showWalkthroughsPublicly),
-          };
-        } catch (err) {
-          return clone(DEFAULT_STATE);
-        }
-      }
-
-      let state = loadState();
-      let activeServiceFilter = 'all';
-      let activeWorkflowKey = 'inbox';
-      let ownerDrawerOpen = false;
-
-      let toastTimer = null;
-      function showToast(msg) {
-        const el = document.getElementById('status-toast');
-        const txt = document.getElementById('status-toast-text');
-        if (!el || !txt) return;
-        txt.textContent = msg;
-        el.classList.remove('hidden');
-        el.classList.add('flex');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          el.classList.add('hidden');
-          el.classList.remove('flex');
-        }, 2400);
-      }
-
-      function escapeHtml(value) {
-        return String(value || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#039;');
-      }
-
-      function saveState(toastMsg) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          if (toastMsg) showToast(toastMsg);
-        } catch (err) {
-          showToast('Storage limit reached — try a smaller image');
-        }
-      }
-
-      // Render Hero Copy & Portrait with fallback if image fails to load
-      function renderHeroAndPortrait() {
-        document.querySelectorAll('[data-field]').forEach((el) => {
-          const key = el.getAttribute('data-field');
-          if (key && Object.prototype.hasOwnProperty.call(state, key)) {
-            el.textContent = state[key];
-          }
-        });
-
-        const imgEl = document.getElementById('joy-portrait-photo');
-        const fallbackEl = document.getElementById('joy-portrait-fallback');
-        if (!imgEl || !fallbackEl) return;
-
-        imgEl.onload = function () {
-          imgEl.classList.remove('hidden');
-          fallbackEl.classList.add('hidden');
-          fallbackEl.classList.remove('flex');
-        };
-
-        imgEl.onerror = function () {
-          imgEl.classList.add('hidden');
-          fallbackEl.classList.remove('hidden');
-          fallbackEl.classList.add('flex');
-        };
-
-        imgEl.classList.remove('hidden');
-        fallbackEl.classList.add('hidden');
-        fallbackEl.classList.remove('flex');
-        imgEl.src = state.portraitSrc || DEFAULT_PHOTO_SRC;
-      }
-
-      // Render Services Menu with Category Filter & Expandable Details
-      function renderServicesMenu() {
-        const container = document.getElementById('services-menu-list');
-        if (!container) return;
-
-        document.querySelectorAll('.service-filter-btn').forEach((btn) => {
-          const isSelected = btn.getAttribute('data-service-filter') === activeServiceFilter;
-          btn.setAttribute('aria-selected', String(isSelected));
-          if (isSelected) {
-            btn.className =
-              'service-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-forest text-alabaster border border-forest transition-colors';
-          } else {
-            btn.className =
-              'service-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-alabaster text-espresso border border-sand hover:border-gold transition-colors';
-          }
-        });
-
-        const items =
-          activeServiceFilter === 'all'
-            ? state.services
-            : state.services.filter((s) => s.pillar === activeServiceFilter);
-
-        container.innerHTML = items
-          .map(
-            (svc, idx) => `
-          <article class="service-row bg-alabaster border border-sand rounded-2xl p-5 sm:p-6 shadow-panel space-y-3">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <p class="text-[11px] uppercase tracking-[0.16em] font-semibold text-gold">
-                  ${escapeHtml(svc.pillarLabel)}
-                </p>
-                <h3 class="font-editorial text-2xl font-semibold text-espresso mt-0.5">
-                  ${escapeHtml(svc.title)}
-                </h3>
-              </div>
-              <button
-                type="button"
-                aria-expanded="false"
-                aria-controls="svc-detail-${idx}"
-                data-svc-toggle="svc-detail-${idx}"
-                class="svc-detail-btn shrink-0 px-3 py-1.5 rounded-xl bg-linen border border-sand text-xs font-semibold text-forest hover:border-gold transition-colors"
-              >
-                Details
-              </button>
-            </div>
-
-            <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-              ${escapeHtml(svc.summary)}
-            </p>
-
-            <div id="svc-detail-${idx}" class="hidden pt-2 border-t border-sand">
-              <ul class="space-y-1.5 text-xs sm:text-sm text-espresso/90">
-                ${(svc.bullets || [])
-                  .map(
-                    (b) => `
-                  <li class="flex items-start gap-2">
-                    <span class="text-gold font-bold mt-0.5 shrink-0">&bull;</span>
-                    <span>${escapeHtml(b)}</span>
-                  </li>
-                `
-                  )
-                  .join('')}
-              </ul>
-            </div>
-          </article>
-        `
-          )
-          .join('');
-
-        container.querySelectorAll('.svc-detail-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const panelId = btn.getAttribute('data-svc-toggle');
-            const panel = panelId ? document.getElementById(panelId) : null;
-            if (!panel) return;
-            const willOpen = panel.classList.contains('hidden');
-            panel.classList.toggle('hidden', !willOpen);
-            btn.setAttribute('aria-expanded', String(willOpen));
-            btn.textContent = willOpen ? 'Hide' : 'Details';
-          });
-        });
-      }
-
-      document.querySelectorAll('.service-filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeServiceFilter = btn.getAttribute('data-service-filter') || 'all';
-          renderServicesMenu();
-        });
-      });
-
-      // Render Practical How-I-Work Walkthrough
-      function renderWorkflowPanel() {
-        const panel = document.getElementById('workflow-detail-panel');
-        const wf = WORKFLOWS[activeWorkflowKey] || WORKFLOWS.inbox;
-
-        document.querySelectorAll('.workflow-tab-btn').forEach((btn) => {
-          const isActive = btn.getAttribute('data-workflow-tab') === activeWorkflowKey;
-          btn.setAttribute('aria-selected', String(isActive));
-          if (isActive) {
-            btn.className =
-              'workflow-tab-btn w-full text-left p-4 rounded-2xl bg-forest text-alabaster border border-forest transition-colors shadow-panel';
-            const sub = btn.querySelector('p:first-child');
-            if (sub) sub.className = 'text-[11px] uppercase tracking-[0.16em] text-goldSoft font-semibold';
-          } else {
-            btn.className =
-              'workflow-tab-btn w-full text-left p-4 rounded-2xl bg-linen text-espresso border border-sand hover:border-gold transition-colors';
-            const sub = btn.querySelector('p:first-child');
-            if (sub) sub.className = 'text-[11px] uppercase tracking-[0.16em] text-gold font-semibold';
-          }
-        });
-
-        if (!panel) return;
-        panel.innerHTML = `
-          <div class="space-y-6">
-            <div class="border-b border-sand pb-4">
-              <p class="text-xs uppercase tracking-[0.18em] font-semibold text-gold">${escapeHtml(wf.tag)}</p>
-              <h3 class="font-editorial text-3xl font-semibold text-espresso mt-1">${escapeHtml(wf.title)}</h3>
-              <p class="text-xs sm:text-sm text-inkMuted mt-1">${escapeHtml(wf.subtitle)}</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              ${wf.steps
-                .map(
-                  (st, i) => `
-                <div class="bg-alabaster border border-sand rounded-xl p-4 space-y-2">
-                  <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-forest">
-                    Step 0${i + 1}
-                  </span>
-                  <h4 class="font-editorial text-xl font-semibold text-espresso">${escapeHtml(st.heading)}</h4>
-                  <p class="text-xs text-inkMuted leading-relaxed">${escapeHtml(st.detail)}</p>
-                </div>
-              `
-                )
-                .join('')}
-            </div>
-          </div>
-        `;
-      }
-
-      document.querySelectorAll('.workflow-tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeWorkflowKey = btn.getAttribute('data-workflow-tab') || 'inbox';
-          renderWorkflowPanel();
-        });
-      });
-
-      // Discovery Call Inquiry Form
-      const inquiryForm = document.getElementById('discovery-form');
-      const inquiryErr = document.getElementById('inq-error');
-      const inquiryConfirm = document.getElementById('inq-confirmation');
-      const inquiryConfirmBody = document.getElementById('inq-confirmation-body');
-
-      inquiryForm?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('inq-name').value.trim();
-        const email = document.getElementById('inq-email').value.trim();
-        const pillar = document.getElementById('inq-pillar').value;
-        const message = document.getElementById('inq-message').value.trim();
-
-        if (!name || !email || !message) {
-          if (inquiryErr) {
-            inquiryErr.textContent = 'Please enter your name, email address, and brief support note.';
-            inquiryErr.classList.remove('hidden');
-          }
-          return;
-        }
-
-        inquiryErr?.classList.add('hidden');
-        if (inquiryConfirm && inquiryConfirmBody) {
-          inquiryConfirmBody.textContent =
-            'Thank you, ' +
-            name +
-            '. Your inquiry for ' +
-            pillar +
-            ' (' +
-            email +
-            ') is noted: "' +
-            message +
-            '".';
-          inquiryConfirm.classList.remove('hidden');
-        }
-        showToast('Inquiry summary noted');
-      });
-
-      document.getElementById('inq-reset-btn')?.addEventListener('click', () => {
-        inquiryForm?.reset();
-        inquiryConfirm?.classList.add('hidden');
-        inquiryErr?.classList.add('hidden');
-      });
-
-      // Mobile Navigation Drawer
-      const mobBtn = document.getElementById('mobile-menu-btn');
-      const mobDrawer = document.getElementById('mobile-menu-drawer');
-      const mobIconOpen = document.getElementById('mobile-icon-open');
-      const mobIconClose = document.getElementById('mobile-icon-close');
-
-      function setMobileDrawer(open) {
-        mobDrawer?.classList.toggle('hidden', !open);
-        mobBtn?.setAttribute('aria-expanded', String(open));
-        mobIconOpen?.classList.toggle('hidden', open);
-        mobIconClose?.classList.toggle('hidden', !open);
-      }
-
-      mobBtn?.addEventListener('click', () => {
-        const isOpen = mobDrawer && !mobDrawer.classList.contains('hidden');
-        setMobileDrawer(!isOpen);
-      });
-
-      document.querySelectorAll('.mobile-nav-item').forEach((el) => {
-        el.addEventListener('click', () => setMobileDrawer(false));
-      });
-
-      // Hidden Owner Mode Drawer (Ctrl+Shift+E or Cmd+Shift+E)
-      const ownerDrawer = document.getElementById('owner-mode-drawer');
-      const ownerBackdrop = document.getElementById('owner-mode-backdrop');
-
-      function syncOwnerFormInputs() {
-        const hEl = document.getElementById('owner-edit-headline');
-        const pEl = document.getElementById('owner-edit-positioning');
-        const bEl = document.getElementById('owner-edit-bio');
-        const pubChk = document.getElementById('owner-show-public-walkthroughs');
-        if (hEl) hEl.value = state.headline || '';
-        if (pEl) pEl.value = state.positioning || '';
-        if (bEl) bEl.value = state.bio || '';
-        if (pubChk) pubChk.checked = Boolean(state.showWalkthroughsPublicly);
-        renderOwnerWalkthroughs();
-      }
-
-      function setOwnerMode(open) {
-        ownerDrawerOpen = Boolean(open);
-        document.body.classList.toggle('owner-mode-active', ownerDrawerOpen);
-        ownerDrawer?.classList.toggle('hidden', !ownerDrawerOpen);
-        ownerBackdrop?.classList.toggle('hidden', !ownerDrawerOpen);
-
-        document.querySelectorAll('[data-owner-field]').forEach((el) => {
-          el.setAttribute('data-owner-field', ownerDrawerOpen ? 'true' : 'false');
-        });
-
-        if (ownerDrawerOpen) {
-          syncOwnerFormInputs();
-        }
-      }
-
-      window.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.shiftKey && String(e.key).toLowerCase() === 'e') {
-          e.preventDefault();
-          const next = !ownerDrawerOpen;
-          setOwnerMode(next);
-          showToast(next ? 'Owner Mode opened' : 'Owner Mode closed');
-        }
-      });
-
-      document.getElementById('owner-close-btn')?.addEventListener('click', () => setOwnerMode(false));
-      ownerBackdrop?.addEventListener('click', () => setOwnerMode(false));
-
-      // Portrait File Upload into localStorage
-      document.getElementById('owner-photo-input')?.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const dataUrl = String(ev.target.result || '');
-          if (dataUrl.startsWith('data:image/')) {
-            state.portraitSrc = dataUrl;
-            renderHeroAndPortrait();
-            saveState('Portrait photo saved to localStorage');
-          } else {
-            showToast('Please select a valid image file');
-          }
-          e.target.value = '';
-        };
-        reader.readAsDataURL(file);
-      });
-
-      document.getElementById('owner-restore-default-photo-btn')?.addEventListener('click', () => {
-        state.portraitSrc = DEFAULT_PHOTO_SRC;
-        renderHeroAndPortrait();
-        saveState('Restored default portrait filename');
-      });
-
-      // Save Copy Changes
-      document.getElementById('owner-save-copy-btn')?.addEventListener('click', () => {
-        const hVal = document.getElementById('owner-edit-headline')?.value.trim();
-        const pVal = document.getElementById('owner-edit-positioning')?.value.trim();
-        const bVal = document.getElementById('owner-edit-bio')?.value.trim();
-        if (hVal) state.headline = hVal;
-        if (pVal) state.positioning = pVal;
-        if (bVal) state.bio = bVal;
-        renderHeroAndPortrait();
-        saveState('Saved headline and bio');
-      });
-
-      // Add Service Area
-      document.getElementById('owner-add-service-btn')?.addEventListener('click', () => {
-        const pillar = document.getElementById('owner-svc-pillar')?.value || 'executive';
-        const title = document.getElementById('owner-svc-title')?.value.trim();
-        const rawBullets = document.getElementById('owner-svc-bullets')?.value || '';
-        const bullets = rawBullets
-          .split('\n')
-          .map((line) => line.trim())
-          .filter(Boolean);
-
-        if (!title) {
-          showToast('Enter a service area title');
-          return;
-        }
-
-        const pillarLabels = {
-          executive: 'Executive & Operations Support',
-          systems: 'Systems, CRM & Workflow Support',
-          admin: 'Admin, Client & Content Support',
-        };
-
-        state.services.push({
-          id: 'svc-' + Date.now(),
-          pillar,
-          pillarLabel: pillarLabels[pillar] || 'Executive & Operations Support',
-          title,
-          summary: bullets[0] || 'Tailored operational support and clear organization.',
-          bullets: bullets.length ? bullets : ['Structured execution and clear communication'],
-        });
-
-        document.getElementById('owner-svc-title').value = '';
-        document.getElementById('owner-svc-bullets').value = '';
-        renderServicesMenu();
-        saveState('Added service area');
-      });
-
-      // Walkthroughs & Video Links (Private state unless explicitly toggled public)
-      function renderOwnerWalkthroughs() {
-        const listEl = document.getElementById('owner-walkthrough-list');
-        const pubPreview = document.getElementById('owner-public-walkthrough-preview');
-        const pubCards = document.getElementById('owner-public-walkthrough-cards');
-
-        if (listEl) {
-          if (!state.walkthroughs.length) {
-            listEl.innerHTML = `<p class="text-xs text-inkMuted">No walkthrough items added yet.</p>`;
-          } else {
-            listEl.innerHTML = state.walkthroughs
-              .map(
-                (item) => `
-              <div class="flex items-center justify-between gap-2 bg-alabaster border border-sand rounded-xl px-3.5 py-2.5 text-xs">
-                <div class="min-w-0">
-                  <p class="font-semibold text-espresso truncate">${escapeHtml(item.title)}</p>
-                  ${item.url ? `<p class="text-inkMuted truncate">${escapeHtml(item.url)}</p>` : ''}
-                </div>
-                <button
-                  type="button"
-                  data-remove-wt="${escapeHtml(item.id)}"
-                  class="text-red-700 font-semibold hover:underline shrink-0"
-                >
-                  Remove
-                </button>
-              </div>
-            `
-              )
-              .join('');
-
-            listEl.querySelectorAll('[data-remove-wt]').forEach((btn) => {
-              btn.addEventListener('click', () => {
-                const targetId = btn.getAttribute('data-remove-wt');
-                state.walkthroughs = state.walkthroughs.filter((w) => w.id !== targetId);
-                saveState('Removed walkthrough item');
-                renderOwnerWalkthroughs();
-              });
-            });
-          }
-        }
-
-        if (pubPreview && pubCards) {
-          pubPreview.classList.toggle('hidden', !state.showWalkthroughsPublicly);
-          pubCards.innerHTML = state.walkthroughs.length
-            ? state.walkthroughs
-                .map(
-                  (w) =>
-                    `<div class="p-2.5 rounded-lg bg-linen border border-sand"><strong>${escapeHtml(w.title)}</strong>${
-                      w.url ? ` &mdash; <span>${escapeHtml(w.url)}</span>` : ''
-                    }</div>`
-                )
-                .join('')
-            : '<p class="text-inkMuted">Add walkthrough items above to preview them.</p>';
-        }
-      }
-
-      document.getElementById('owner-walkthrough-form')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const title = document.getElementById('owner-wt-title')?.value.trim();
-        const url = document.getElementById('owner-wt-url')?.value.trim();
-        if (!title) return;
-        state.walkthroughs.unshift({
-          id: 'wt-' + Date.now(),
-          title,
-          url,
-        });
-        document.getElementById('owner-wt-title').value = '';
-        document.getElementById('owner-wt-url').value = '';
-        saveState('Saved walkthrough item');
-        renderOwnerWalkthroughs();
-      });
-
-      document.getElementById('owner-show-public-walkthroughs')?.addEventListener('change', (e) => {
-        state.showWalkthroughsPublicly = Boolean(e.target.checked);
-        saveState(state.showWalkthroughsPublicly ? 'Public walkthrough preview enabled' : 'Walkthroughs kept private');
-        renderOwnerWalkthroughs();
-      });
-
-      // JSON Export / Import / Reset
-      document.getElementById('owner-export-btn')?.addEventListener('click', () => {
-        try {
-          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = url;
-          link.download = 'joy-portfolio-state.json';
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          showToast('Exported JSON state');
-        } catch (err) {
-          showToast('Could not export JSON');
-        }
-      });
-
-      document.getElementById('owner-import-file')?.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          try {
-            const parsed = JSON.parse(String(ev.target.result || '{}'));
-            state = {
-              roleTitle: parsed.roleTitle || DEFAULT_STATE.roleTitle,
-              headline: parsed.headline || DEFAULT_STATE.headline,
-              positioning: parsed.positioning || DEFAULT_STATE.positioning,
-              bio: parsed.bio || DEFAULT_STATE.bio,
-              portraitSrc:
-                typeof parsed.portraitSrc === 'string' && parsed.portraitSrc.trim()
-                  ? parsed.portraitSrc.trim()
-                  : DEFAULT_PHOTO_SRC,
-              services:
-                Array.isArray(parsed.services) && parsed.services.length
-                  ? parsed.services
-                  : clone(DEFAULT_SERVICES),
-              walkthroughs: Array.isArray(parsed.walkthroughs) ? parsed.walkthroughs : [],
-              showWalkthroughsPublicly: Boolean(parsed.showWalkthroughsPublicly),
-            };
-            renderHeroAndPortrait();
-            renderServicesMenu();
-            syncOwnerFormInputs();
-            saveState('Imported portfolio JSON');
-          } catch (err) {
-            showToast('Invalid JSON file');
-          }
-          e.target.value = '';
-        };
-        reader.readAsText(file);
-      });
-
-      document.getElementById('owner-reset-btn')?.addEventListener('click', () => {
-        state = clone(DEFAULT_STATE);
-        localStorage.removeItem(STORAGE_KEY);
-        activeServiceFilter = 'all';
-        activeWorkflowKey = 'inbox';
-        renderHeroAndPortrait();
-        renderServicesMenu();
-        renderWorkflowPanel();
-        syncOwnerFormInputs();
-        showToast('Reset to default portfolio');
-      });
-
-      // Initial Boot
-      renderHeroAndPortrait();
-      renderServicesMenu();
-      renderWorkflowPanel();
-    })();
+      statusEl.textContent = "Opening your email app with your discovery call details...";
+      window.location.href = mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body};
+    });
   </script>
 </body>
-</html>  
+</html>
